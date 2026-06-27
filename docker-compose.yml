@@ -1,0 +1,33 @@
+version: '3.9'
+
+# Local development
+services:
+  mcp-server:
+    build:
+      context: .
+      dockerfile: packages/mcp-server/Dockerfile
+    container_name: nutrition-mcp-dev
+    ports:
+      - "3456:3456"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=development
+      - KNOWLEDGE_SERVICE_URL=http://knowledge-service:8000
+      - DB_PATH=/app/data/nutrition.db
+    depends_on:
+      - knowledge-service
+
+  knowledge-service:
+    build:
+      context: .
+      dockerfile: packages/knowledge-service/Dockerfile
+    container_name: nutrition-knowledge-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma:/app/chroma
+      - ./data:/app/data
+    environment:
+      - CHROMA_PATH=/app/chroma
+      - DATA_PATH=/app/data

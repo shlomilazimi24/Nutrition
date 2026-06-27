@@ -1,0 +1,114 @@
+{
+  "_meta": {
+    "version": "0.1.0",
+    "last_updated": "2026-06-27",
+    "sources": [
+      "ISSN Position Stand on Protein and Exercise 2023 (JISSN)",
+      "Moore et al. 2015 - Protein ingestion to stimulate MPS",
+      "Cuthbertson et al. 2005 - Anabolic signaling deficits in elderly",
+      "Compendium of Physical Activities (Ainsworth et al.)",
+      "Peter Attia - Outlive: protein targets for longevity"
+    ]
+  },
+  "protein_rules": {
+    "by_age": {
+      "20-30": {
+        "min_daily_g_per_kg": 1.6,
+        "max_daily_g_per_kg": 2.2,
+        "min_per_meal_g": 20,
+        "leucine_threshold_g": 2.5,
+        "note": "Standard anabolic sensitivity. 20g per meal sufficient to maximally stimulate MPS."
+      },
+      "30-40": {
+        "min_daily_g_per_kg": 1.8,
+        "max_daily_g_per_kg": 2.3,
+        "min_per_meal_g": 25,
+        "leucine_threshold_g": 3.0,
+        "note": "Slight MPS decline begins. Increase per-meal dose to compensate."
+      },
+      "40-50": {
+        "min_daily_g_per_kg": 2.0,
+        "max_daily_g_per_kg": 2.5,
+        "min_per_meal_g": 35,
+        "leucine_threshold_g": 3.5,
+        "note": "Anabolic resistance increasing. Larger bolus needed per meal. Leucine-rich sources preferred."
+      },
+      "50+": {
+        "min_daily_g_per_kg": 2.2,
+        "max_daily_g_per_kg": 2.7,
+        "min_per_meal_g": 40,
+        "leucine_threshold_g": 4.0,
+        "note": "Significant anabolic resistance. 40g+ per meal required for MPS. Prioritize leucine-rich complete proteins."
+      }
+    },
+    "source": "ISSN Position Stand 2023 + Moore et al. 2015 + Cuthbertson et al. 2005"
+  },
+  "digestion_rules": {
+    "fasted_threshold_hours": 5,
+    "stable_window_hours": [3, 5],
+    "insulin_window_hours": 2,
+    "insulin_window_carb_trigger_g": 40,
+    "heavy_meal_threshold_kcal": 500,
+    "heavy_fat_threshold_g": 20,
+    "post_workout_window_hours": 1.5,
+    "source": "Applied physiology — insulin kinetics, gastric emptying research"
+  },
+  "recovery_rules": {
+    "low_hrv_threshold": 30,
+    "high_hrv_threshold": 60,
+    "low_sleep_threshold_hours": 6,
+    "optimal_sleep_hours": 7.5,
+    "low_recovery_protocol": {
+      "training": "reduce intensity to low, no HIIT",
+      "nutrition": "increase carbs 10%, maintain protein target, hydrate",
+      "priority": "sleep quality over caloric precision today"
+    },
+    "source": "Huberman Lab sleep protocols + HRV research (Plews et al. 2013)"
+  },
+  "protocols": {
+    "recomposition": {
+      "caloric_offset": 0,
+      "protein_multiplier": 1.15,
+      "carb_timing": "cluster around training windows",
+      "fat_limit_g_per_meal": 25,
+      "training_priority": "resistance over cardio",
+      "note": "Simultaneous fat loss and muscle gain. Requires high protein + resistance training. Slow process — set 12-week expectations.",
+      "source": "Barakat et al. 2020 Body Recomposition review + ISSN"
+    },
+    "cut": {
+      "caloric_offset": -350,
+      "protein_multiplier": 1.25,
+      "carb_timing": "post-workout only on training days",
+      "fat_limit_g_per_meal": 20,
+      "training_priority": "maintain resistance volume, add zone-2 cardio",
+      "note": "Aggressive protein to spare muscle in deficit. Do not exceed 500 kcal deficit.",
+      "source": "Helms et al. 2014 natural bodybuilder contest prep review"
+    },
+    "bulk": {
+      "caloric_offset": 250,
+      "protein_multiplier": 1.0,
+      "carb_timing": "throughout day, higher pre/post workout",
+      "fat_limit_g_per_meal": 35,
+      "training_priority": "progressive overload resistance training",
+      "note": "Lean bulk — 250 kcal surplus minimizes fat gain. Monitor weekly weight gain (0.25-0.5kg/week max).",
+      "source": "Trexler et al. 2014 metabolic adaptation review"
+    },
+    "maintain": {
+      "caloric_offset": 0,
+      "protein_multiplier": 1.0,
+      "carb_timing": "flexible",
+      "fat_limit_g_per_meal": 30,
+      "training_priority": "balanced resistance + cardio",
+      "source": "ISSN general guidelines"
+    },
+    "longevity": {
+      "caloric_offset": -100,
+      "protein_multiplier": 1.2,
+      "carb_timing": "low glycemic, with meals",
+      "fat_limit_g_per_meal": 30,
+      "training_priority": "zone-2 cardio 3x/week + resistance 2x/week + VO2max 1x/week",
+      "note": "Peter Attia framework. Muscle mass preservation critical after 50. VO2max is strongest longevity predictor.",
+      "source": "Attia - Outlive 2023 + Manini et al. energy expenditure and longevity"
+    }
+  }
+}

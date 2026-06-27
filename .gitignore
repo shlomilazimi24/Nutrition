@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+chroma/
+.turbo/
+*.log

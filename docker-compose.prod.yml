@@ -1,0 +1,31 @@
+version: '3.9'
+
+# QNAP production deployment
+services:
+  mcp-server:
+    image: ghcr.io/${GITHUB_USERNAME}/nutrition-agent-mcp:latest
+    container_name: nutrition-mcp
+    restart: unless-stopped
+    ports:
+      - "3456:3456"
+    volumes:
+      - /share/nutrition-agent/data:/app/data
+    environment:
+      - NODE_ENV=production
+      - KNOWLEDGE_SERVICE_URL=http://knowledge-service:8000
+      - DB_PATH=/app/data/nutrition.db
+    depends_on:
+      - knowledge-service
+
+  knowledge-service:
+    image: ghcr.io/${GITHUB_USERNAME}/nutrition-agent-knowledge:latest
+    container_name: nutrition-knowledge
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - /share/nutrition-agent/chroma:/app/chroma
+      - /share/nutrition-agent/data:/app/data
+    environment:
+      - CHROMA_PATH=/app/chroma
+      - DATA_PATH=/app/data
